@@ -1,4 +1,4 @@
-# Stage 1: Frontend Assets build
+# Stage 1: Build the frontend assets served by the application image.
 FROM oven/bun:1-slim AS node-builder
 WORKDIR /app
 COPY . .
