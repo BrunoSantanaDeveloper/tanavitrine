@@ -12,6 +12,7 @@ vendor
 public/build
 public/hot
 public/storage
+public/googled71f7eee5f980d77.html
 storage/*.key
 storage/framework/cache/data
 storage/framework/sessions

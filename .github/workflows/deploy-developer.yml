@@ -66,6 +66,7 @@ jobs:
             REPO_URL="https://x-access-token:${REPO_READ_TOKEN}@github.com/BrunoSantanaDeveloper/tanavitrine.git"
             git fetch "$REPO_URL" developer
             git reset --hard FETCH_HEAD
+            rm -f -- public/googled71f7eee5f980d77.html
 
             if [ ! -f .env ]; then
               echo "❌ Arquivo .env não encontrado na VPS. Ele é necessário como env_file de runtime e não será copiado para a imagem Docker."
@@ -168,6 +169,15 @@ jobs:
           done
           echo "⚠️ Health check falhou após 10 tentativas"
           exit 1
+
+      - name: Verificar remoção do arquivo de verificação do Google
+        run: |
+          url='https://tanavitrine.com.br/googled71f7eee5f980d77.html'
+          status="$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "$url")"
+          case "$status" in
+            404|410) echo "Arquivo de verificação indisponível (HTTP $status)." ;;
+            *) echo "::error::Esperado HTTP 404 ou 410 para $url, recebido $status."; exit 1 ;;
+          esac
 
       - name: 🧹 Stop SSH Agent
         if: always()
